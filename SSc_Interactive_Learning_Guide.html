@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Systemic Sclerosis (SSc) — Interactive Learning Guide</title>
+<style>
+  :root {
+    --purple: #5B2D8E;
+    --purple-light: #7B4FB0;
+    --purple-bg: #F3EDF9;
+    --orange: #E8722A;
+    --orange-light: #F5A623;
+    --dark: #1E1E2F;
+    --gray: #6B7280;
+    --gray-light: #E5E7EB;
+    --white: #FFFFFF;
+    --green: #22C55E;
+    --red: #EF4444;
+    --blue: #3B82F6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #F8F7FC;
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--purple) 0%, #3D1A6E 100%);
+    color: white;
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 0; right: 0;
+    height: 80px;
+    background: #F8F7FC;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; }
+  .hero .subtitle { font-size: 1.1rem; opacity: .85; max-width: 640px; margin: 0 auto; }
+  .hero .badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: .5px;
+  }
+
+  /* ── PROGRESS BAR ──────────────────────── */
+  .progress-wrap {
+    max-width: 900px;
+    margin: -20px auto 24px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .progress-bar-bg {
+    background: var(--gray-light);
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    height: 100%;
+    border-radius: 10px;
+    transition: width .5s ease;
+  }
+  .progress-label {
+    font-size: .82rem;
+    color: var(--gray);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  /* ── NAV TABS ──────────────────────────── */
+  .nav-wrap {
+    max-width: 960px;
+    margin: 0 auto 20px;
+    padding: 0 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .nav-tab {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all .25s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { background: var(--purple-bg); color: var(--purple); }
+  .nav-tab.active { background: var(--purple); color: white; }
+  .nav-tab .tab-num {
+    display: inline-block;
+    width: 22px; height: 22px;
+    line-height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    font-size: .72rem;
+    text-align: center;
+    margin-right: 6px;
+  }
+  .nav-tab.active .tab-num { background: rgba(255,255,255,.3); }
+  .nav-tab:not(.active) .tab-num { background: var(--gray-light); }
+
+  /* ── CONTENT PANELS ────────────────────── */
+  .panels { max-width: 900px; margin: 0 auto; padding: 0 16px 60px; }
+  .panel { display: none; animation: fadeIn .35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 14px rgba(0,0,0,.04);
+    border: 1px solid rgba(0,0,0,.04);
+  }
+  .card h2 {
+    font-size: 1.3rem;
+    color: var(--purple);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card h3 { font-size: 1.05rem; color: var(--purple-light); margin: 18px 0 8px; }
+  .card p { margin-bottom: 12px; color: #374151; }
+
+  /* icon circles */
+  .icon-circle {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .ic-purple { background: var(--purple-bg); }
+  .ic-orange { background: #FFF3E6; }
+
+  /* ── KEY FACTS BOX ─────────────────────── */
+  .keyfacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .keyfact {
+    background: var(--purple-bg);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .keyfact .num { font-size: 1.6rem; font-weight: 700; color: var(--purple); }
+  .keyfact .label { font-size: .78rem; color: var(--gray); margin-top: 2px; }
+
+  /* ── ACCORDION ─────────────────────────── */
+  .accordion { margin: 14px 0; }
+  .acc-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    background: #F9FAFB;
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background .2s;
+    margin-bottom: 6px;
+  }
+  .acc-btn:hover { background: var(--purple-bg); }
+  .acc-btn .arrow { transition: transform .3s; font-size: .8rem; }
+  .acc-btn.open .arrow { transform: rotate(180deg); }
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+    padding: 0 18px;
+    border-left: 3px solid var(--purple);
+    margin-bottom: 8px;
+    border-radius: 0 0 10px 10px;
+    background: #FAFBFF;
+  }
+  .acc-body.open {
+    max-height: 2000px;
+    padding: 16px 18px;
+  }
+  .acc-body p { margin-bottom: 10px; }
+
+  /* ── COMPARISON TABLE ──────────────────── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 16px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-light);
+    font-size: .9rem;
+  }
+  .compare-table th {
+    background: var(--purple);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .compare-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #FAFBFF; }
+
+  /* ── TAG / PILL ────────────────────────── */
+  .pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 600;
+    margin: 2px 4px 2px 0;
+  }
+  .pill-purple { background: var(--purple-bg); color: var(--purple); }
+  .pill-orange { background: #FFF3E6; color: var(--orange); }
+  .pill-green  { background: #ECFDF5; color: #16A34A; }
+  .pill-blue   { background: #EFF6FF; color: #2563EB; }
+  .pill-red    { background: #FEF2F2; color: #DC2626; }
+
+  /* ── HIGHLIGHT BOX ─────────────────────── */
+  .highlight-box {
+    border-left: 4px solid var(--orange);
+    background: #FFFAF5;
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin: 16px 0;
+    font-size: .93rem;
+  }
+  .highlight-box.purple-box {
+    border-left-color: var(--purple);
+    background: var(--purple-bg);
+  }
+  .highlight-box strong { color: var(--purple); }
+
+  /* ── QUIZ ───────────────────────────────── */
+  .quiz-card {
+    background: linear-gradient(135deg, #F3EDF9 0%, #FEFBFF 100%);
+    border: 2px solid var(--purple-bg);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+  .quiz-card h3 { color: var(--purple); margin-bottom: 12px; font-size: 1rem; }
+  .quiz-q { font-weight: 600; margin-bottom: 14px; font-size: .95rem; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    padding: 11px 16px;
+    border: 2px solid var(--gray-light);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: .9rem;
+    transition: all .2s;
+    background: white;
+  }
+  .quiz-opt:hover { border-color: var(--purple-light); background: var(--purple-bg); }
+  .quiz-opt.correct { border-color: var(--green); background: #F0FFF4; }
+  .quiz-opt.wrong { border-color: var(--red); background: #FFF0F0; }
+  .quiz-opt.disabled { pointer-events: none; opacity: .7; }
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: .88rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: #ECFDF5; color: #166534; }
+  .quiz-feedback.wrong-fb { background: #FEF2F2; color: #991B1B; }
+
+  /* ── DIAGRAM (CSS-based) ───────────────── */
+  .triad-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+  .triad-node {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    font-weight: 700;
+    font-size: .92rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,.15);
+    position: relative;
+  }
+  .triad-node .triad-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .triad-connector {
+    width: 40px;
+    height: 3px;
+    background: var(--gray-light);
+    border-radius: 4px;
+  }
+
+  /* ── TIMELINE ──────────────────────────── */
+  .timeline { position: relative; margin: 24px 0; padding-left: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--purple), var(--orange));
+    border-radius: 3px;
+  }
+  .tl-item { position: relative; margin-bottom: 22px; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -24px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--purple);
+    border: 3px solid var(--purple-bg);
+  }
+  .tl-item .tl-year { font-weight: 700; color: var(--orange); font-size: .85rem; }
+  .tl-item .tl-text { font-size: .9rem; color: #374151; }
+
+  /* ── FOOTER NAV ────────────────────────── */
+  .foot-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 12px;
+  }
+  .foot-btn {
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: 2px solid var(--purple);
+    background: transparent;
+    color: var(--purple);
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .foot-btn:hover { background: var(--purple); color: white; }
+  .foot-btn.primary { background: var(--purple); color: white; }
+  .foot-btn.primary:hover { background: var(--purple-light); border-color: var(--purple-light); }
+
+  /* ── RESPONSIVE ────────────────────────── */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.5rem; }
+    .card { padding: 20px; }
+    .triad-node { width: 120px; height: 120px; font-size: .78rem; }
+    .nav-tab { padding: 8px 12px; font-size: .8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="badge">PRESCRIPTION LABEL ANALYSIS PREP</div>
+  <h1>Systemic Sclerosis (SSc)</h1>
+  <p class="subtitle">A comprehensive, interactive guide covering disease biology, classification, organ involvement, approved therapies, clinical pipeline, and label considerations.</p>
+</div>
+
+<!-- ═══════════════ PROGRESS ═══════════════ -->
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 7 sections completed</div>
+</div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<div class="nav-wrap">
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-tab="0"><span class="tab-num">1</span>Overview</button>
+    <button class="nav-tab" data-tab="1"><span class="tab-num">2</span>Pathophysiology</button>
+    <button class="nav-tab" data-tab="2"><span class="tab-num">3</span>Classification</button>
+    <button class="nav-tab" data-tab="3"><span class="tab-num">4</span>Organ Involvement</button>
+    <button class="nav-tab" data-tab="4"><span class="tab-num">5</span>Approved Therapies</button>
+    <button class="nav-tab" data-tab="5"><span class="tab-num">6</span>Pipeline &amp; Trials</button>
+    <button class="nav-tab" data-tab="6"><span class="tab-num">7</span>Label Considerations</button>
+  </div>
+</div>
+
+<!-- ═══════════════ PANELS ═══════════════ -->
+<div class="panels">
+
+<!-- ─── 1. OVERVIEW ──────────────── -->
+<div class="panel active" data-panel="0">
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#128218;</span> What Is Systemic Sclerosis?</h2>
+    <p>Systemic sclerosis (SSc), commonly known as <strong>scleroderma</strong>, is a chronic, multisystem autoimmune connective tissue disease characterized by <strong>excessive collagen deposition</strong> leading to fibrosis of the skin and internal organs, <strong>vasculopathy</strong> of small blood vessels, and <strong>immune dysregulation</strong> involving both innate and adaptive immunity.</p>
+    <p>It is a rare disease with significant morbidity and mortality, driven primarily by progressive organ damage — particularly to the lungs, heart, kidneys, and gastrointestinal tract.</p>
+
+    <div class="keyfacts">
+      <div class="keyfact"><div class="num">~100K</div><div class="label">Estimated US patients</div></div>
+      <div class="keyfact"><div class="num">4 : 1</div><div class="label">Female : Male ratio</div></div>
+      <div class="keyfact"><div class="num">30–50</div><div class="label">Peak onset age (years)</div></div>
+      <div class="keyfact"><div class="num">~62%</div><div class="label">10-year survival</div></div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Why does SSc matter for label analysis?</strong> SSc is a heterogeneous disease with distinct subtypes driving very different organ complications. FDA-approved therapies target only specific manifestations (e.g., SSc-ILD), not SSc broadly — making precise label language and indication boundaries critical.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#128208;</span> Quick Snapshot</h2>
+    <table class="compare-table">
+      <tr><th style="width:35%">Feature</th><th>Details</th></tr>
+      <tr><td><strong>ICD-10 Code</strong></td><td>M34.0 (Progressive systemic sclerosis), M34.1 (CREST syndrome)</td></tr>
+      <tr><td><strong>Orphan Disease</strong></td><td>Yes — qualifies for Orphan Drug Designation in the US and EU</td></tr>
+      <tr><td><strong>Key Autoantibodies</strong></td><td>Anti-topoisomerase I (Scl-70), Anti-centromere (ACA), Anti-RNA polymerase III</td></tr>
+      <tr><td><strong>FDA-Approved Rx (SSc-specific)</strong></td><td>Nintedanib (OFEV) and Tocilizumab (ACTEMRA) — both for SSc-ILD only</td></tr>
+      <tr><td><strong>Classification Criteria</strong></td><td>2013 ACR/EULAR (score ≥ 9 = definite SSc)</td></tr>
+    </table>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-card" data-quiz="q1">
+    <h3>&#9989; Knowledge Check</h3>
+    <div class="quiz-q">What are the three pathological hallmarks that define systemic sclerosis?</div>
+    <div class="quiz-opts">
+      <div class="quiz-opt" data-correct="false">Bone erosion, joint inflammation, and muscle atrophy</div>
+      <div class="quiz-opt" data-correct="true">Vasculopathy, autoimmunity, and tissue fibrosis</div>
+      <div class="quiz-opt" data-correct="false">Demyelination, neuroinflammation, and axonal loss</div>
+      <div class="quiz-opt" data-correct="false">Thrombocytopenia, hemolysis, and renal failure</div>
+    </div>
+    <div class="quiz-feedback correct-fb">Correct! The three hallmarks of SSc are small vessel vasculopathy, immune dysregulation/autoimmunity, and progressive tissue fibrosis.</div>
+    <div class="quiz-feedback wrong-fb">Not quite. The three hallmarks are <strong>vasculopathy, autoimmunity, and tissue fibrosis</strong> — these drive all downstream organ damage in SSc.</div>
+  </div>
+
+  <div class="foot-nav">
+    <span></span>
+    <button class="foot-btn primary" onclick="goTab(1)">Next: Pathophysiology &#8594;</button>
+  </div>
+</div>
+
+<!-- ─── 2. PATHOPHYSIOLOGY ───────── -->
+<div class="panel" data-panel="1">
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#129516;</span> The Pathogenic Triad</h2>
+    <p>SSc pathogenesis revolves around three interconnected processes that form a self-reinforcing cycle. Understanding this triad is essential for interpreting how therapies target different nodes of the disease.</p>
+
+    <div class="triad-diagram">
+      <div class="triad-node" style="background: linear-gradient(135deg, #7B4FB0, #5B2D8E);">
+        <div class="triad-icon">&#128548;</div>
+        Vascular<br>Injury
+      </div>
+      <div class="triad-connector"></div>
+      <div class="triad-node" style="background: linear-gradient(135deg, #E8722A, #D4600F);">
+        <div class="triad-icon">&#128170;</div>
+        Immune<br>Activation
+      </div>
+      <div class="triad-connector"></div>
+      <div class="triad-node" style="background: linear-gradient(135deg, #2563EB, #1D4ED8);">
+        <div class="triad-icon">&#129697;</div>
+        Tissue<br>Fibrosis
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)">1. Vascular Injury & Endothelial Dysfunction <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>The earliest detectable abnormality in SSc is endothelial cell injury in small arteries and arterioles. Damaged endothelium leads to:</p>
+        <p><strong>Intimal proliferation</strong> and progressive luminal narrowing, reduced capillary density (visible on nailfold capillaroscopy), platelet activation and a prothrombotic state, upregulation of endothelin-1 (ET-1) — a potent vasoconstrictor and profibrotic mediator, and impaired nitric oxide (NO) and prostacyclin production.</p>
+        <p>This vascular remodeling underlies <strong>Raynaud phenomenon</strong> (the earliest clinical sign in >95% of patients), digital ulcers, and pulmonary arterial hypertension (PAH).</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">2. Immune Dysregulation & Autoimmunity <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>Both innate and adaptive immune systems are aberrantly activated:</p>
+        <p><strong>T cells:</strong> Th2-skewed CD4+ T-cell response produces profibrotic cytokines (IL-4, IL-13). CD8+ T cells infiltrate target organs. T helper 17 (Th17) cells contribute via IL-17.</p>
+        <p><strong>B cells:</strong> Produce disease-specific autoantibodies (anti-topo I, ACA, anti-RNA pol III). Secrete IL-6 and TGF-β, directly activating fibroblasts. BAFF/BLyS pathway is upregulated.</p>
+        <p><strong>Macrophages:</strong> M2-polarized macrophages secrete TGF-β and PDGF, key fibrosis drivers.</p>
+        <p><strong>Key cytokines:</strong> TGF-β (master fibrotic regulator), IL-6, IL-4, IL-13, PDGF, CTGF (connective tissue growth factor).</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">3. Fibrosis & Extracellular Matrix Remodeling <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>Fibroblasts are the ultimate effector cells. Activated fibroblasts differentiate into <strong>myofibroblasts</strong> which produce excessive extracellular matrix (ECM) proteins:</p>
+        <p>Collagens I, III, V, and VII are massively overproduced. Fibronectin, proteoglycans, and tenascin accumulate. Matrix metalloproteinases (MMPs) are inhibited by tissue inhibitors (TIMPs), shifting the balance toward matrix deposition.</p>
+        <p>The result is progressive, irreversible fibrosis of skin and visceral organs. The Wnt/β-catenin, Notch, and Hedgehog signaling pathways are also implicated in sustaining fibroblast activation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#127993;</span> Key Molecular Targets</h2>
+    <p>Understanding the molecular underpinnings is vital for label analysis, as each approved and pipeline therapy intervenes at a specific node:</p>
+    <table class="compare-table">
+      <tr><th>Target / Pathway</th><th>Role in SSc</th><th>Therapies</th></tr>
+      <tr><td><strong>IL-6 / IL-6R</strong></td><td>Drives B-cell activation, fibroblast stimulation, acute-phase inflammation</td><td><span class="pill pill-green">Tocilizumab (approved)</span></td></tr>
+      <tr><td><strong>VEGFR / FGFR / PDGFR</strong></td><td>Tyrosine kinase pathways driving fibroblast proliferation</td><td><span class="pill pill-green">Nintedanib (approved)</span></td></tr>
+      <tr><td><strong>Endothelin-1</strong></td><td>Vasoconstriction, vascular remodeling, PAH</td><td><span class="pill pill-blue">Bosentan, Ambrisentan (PAH)</span></td></tr>
+      <tr><td><strong>PDE-5 / sGC</strong></td><td>Nitric oxide signaling, vasodilation</td><td><span class="pill pill-blue">Sildenafil, Riociguat</span></td></tr>
+      <tr><td><strong>BAFF / BLyS</strong></td><td>B-cell survival and autoantibody production</td><td><span class="pill pill-orange">Belimumab, Ianalumab (pipeline)</span></td></tr>
+      <tr><td><strong>CD19 / CD20</strong></td><td>B-cell depletion to reduce autoimmunity</td><td><span class="pill pill-orange">Rituximab, CAR-T (pipeline)</span></td></tr>
+      <tr><td><strong>TGF-β</strong></td><td>Master regulator of fibrosis</td><td><span class="pill pill-purple">Multiple pipeline agents</span></td></tr>
+      <tr><td><strong>Type I IFN</strong></td><td>Innate immune activation, IFN gene signature</td><td><span class="pill pill-orange">Anifrolumab (trial: DAISY)</span></td></tr>
+    </table>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-card" data-quiz="q2">
+    <h3>&#9989; Knowledge Check</h3>
+    <div class="quiz-q">Which cytokine is considered the "master regulator" of fibrosis in SSc?</div>
+    <div class="quiz-opts">
+      <div class="quiz-opt" data-correct="false">IL-6</div>
+      <div class="quiz-opt" data-correct="false">TNF-α</div>
+      <div class="quiz-opt" data-correct="true">TGF-β</div>
+      <div class="quiz-opt" data-correct="false">IL-17</div>
+    </div>
+    <div class="quiz-feedback correct-fb">Correct! TGF-β (transforming growth factor-beta) is the master profibrotic cytokine that drives myofibroblast differentiation and ECM deposition in SSc.</div>
+    <div class="quiz-feedback wrong-fb">Not quite. While other cytokines play roles, <strong>TGF-β</strong> is recognized as the master regulator of fibrosis in SSc, driving fibroblast-to-myofibroblast transition.</div>
+  </div>
+
+  <div class="foot-nav">
+    <button class="foot-btn" onclick="goTab(0)">&#8592; Overview</button>
+    <button class="foot-btn primary" onclick="goTab(2)">Next: Classification &#8594;</button>
+  </div>
+</div>
+
+<!-- ─── 3. CLASSIFICATION ────────── -->
+<div class="panel" data-panel="2">
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#128203;</span> SSc Subtypes</h2>
+    <p>SSc is classified into distinct clinical subtypes that differ dramatically in skin involvement patterns, autoantibody profiles, organ risk, and prognosis. Recognizing the subtype is critical because <strong>approved drug labels reference specific SSc populations</strong>.</p>
+
+    <table class="compare-table">
+      <tr><th>Feature</th><th>Limited Cutaneous SSc (lcSSc)</th><th>Diffuse Cutaneous SSc (dcSSc)</th><th>SSc Sine Scleroderma</th></tr>
+      <tr>
+        <td><strong>Skin Involvement</strong></td>
+        <td>Distal to elbows/knees, face</td>
+        <td>Proximal limbs, trunk, face — widespread</td>
+        <td>No skin sclerosis</td>
+      </tr>
+      <tr>
+        <td><strong>Onset Pattern</strong></td>
+        <td>Insidious; Raynaud precedes skin changes by years</td>
+        <td>Rapid; skin thickening within 1 year of Raynaud</td>
+        <td>Internal organ manifestations only</td>
+      </tr>
+      <tr>
+        <td><strong>Key Autoantibodies</strong></td>
+        <td>Anti-centromere (ACA)</td>
+        <td>Anti-topoisomerase I (Scl-70), Anti-RNA polymerase III</td>
+        <td>Various SSc-specific Abs</td>
+      </tr>
+      <tr>
+        <td><strong>Major Organ Risks</strong></td>
+        <td>PAH (isolated), GI dysmotility, limited ILD</td>
+        <td>ILD, renal crisis, cardiac, severe GI</td>
+        <td>Varies by antibody profile</td>
+      </tr>
+      <tr>
+        <td><strong>Prognosis</strong></td>
+        <td>Better overall; PAH is main mortality driver</td>
+        <td>Worse; highest early mortality from organ failure</td>
+        <td>Depends on organ involvement</td>
+      </tr>
+      <tr>
+        <td><strong>Formerly Known As</strong></td>
+        <td>CREST syndrome</td>
+        <td>—</td>
+        <td>—</td>
+      </tr>
+    </table>
+
+    <div class="highlight-box purple-box">
+      <strong>CREST Syndrome</strong> = <strong>C</strong>alcinosis, <strong>R</strong>aynaud phenomenon, <strong>E</strong>sophageal dysmotility, <strong>S</strong>clerodactyly, <strong>T</strong>elangiectasia. This is the historical name for limited cutaneous SSc and is still referenced in ICD-10 (M34.1) and some older labels.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#128209;</span> 2013 ACR/EULAR Classification Criteria</h2>
+    <p>The current classification system uses a point-based scoring (threshold ≥ 9 points). This is the standard referenced in clinical trials and by regulators.</p>
+    <table class="compare-table">
+      <tr><th>Item</th><th>Sub-Item</th><th>Score</th></tr>
+      <tr><td><strong>Skin thickening of fingers (proximal to MCP)</strong></td><td>—</td><td><span class="pill pill-red">9 (sufficient alone)</span></td></tr>
+      <tr><td><strong>Skin thickening of fingers</strong></td><td>Puffy fingers</td><td>2</td></tr>
+      <tr><td></td><td>Whole finger (distal to MCP)</td><td>4</td></tr>
+      <tr><td><strong>Fingertip lesions</strong></td><td>Digital tip ulcers</td><td>2</td></tr>
+      <tr><td></td><td>Pitting scars</td><td>3</td></tr>
+      <tr><td><strong>Telangiectasia</strong></td><td>—</td><td>2</td></tr>
+      <tr><td><strong>Abnormal nailfold capillaries</strong></td><td>—</td><td>2</td></tr>
+      <tr><td><strong>Pulmonary involvement</strong></td><td>PAH and/or ILD</td><td>2</td></tr>
+      <tr><td><strong>Raynaud phenomenon</strong></td><td>—</td><td>3</td></tr>
+      <tr><td><strong>SSc-related autoantibodies</strong></td><td>Anti-centromere, Anti-topo I, Anti-RNA pol III</td><td>3</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#129516;</span> Autoantibody–Phenotype Map</h2>
+    <p>Autoantibodies are not just diagnostic — they are <strong>prognostic biomarkers</strong> that predict organ involvement patterns. This is increasingly relevant for trial enrollment criteria and label language.</p>
+    <table class="compare-table">
+      <tr><th>Autoantibody</th><th>Subtype Association</th><th>Key Clinical Associations</th></tr>
+      <tr><td><strong>Anti-centromere (ACA)</strong></td><td><span class="pill pill-purple">lcSSc</span></td><td>Isolated PAH, limited skin, better prognosis, late GI complications</td></tr>
+      <tr><td><strong>Anti-topoisomerase I (Scl-70)</strong></td><td><span class="pill pill-orange">dcSSc</span></td><td>ILD (high risk), extensive skin fibrosis, worse prognosis</td></tr>
+      <tr><td><strong>Anti-RNA polymerase III</strong></td><td><span class="pill pill-orange">dcSSc</span></td><td>Scleroderma renal crisis, rapid skin progression, cancer association</td></tr>
+      <tr><td><strong>Anti-U1 RNP</strong></td><td><span class="pill pill-blue">Overlap</span></td><td>Mixed connective tissue disease features, myositis, arthritis</td></tr>
+      <tr><td><strong>Anti-Th/To</strong></td><td><span class="pill pill-purple">lcSSc</span></td><td>ILD + PAH combined, poor prognosis despite limited skin</td></tr>
+      <tr><td><strong>Anti-PM-Scl</strong></td><td><span class="pill pill-blue">Overlap</span></td><td>Myositis-scleroderma overlap, calcinosis</td></tr>
+    </table>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-card" data-quiz="q3">
+    <h3>&#9989; Knowledge Check</h3>
+    <div class="quiz-q">Which autoantibody is most strongly associated with scleroderma renal crisis?</div>
+    <div class="quiz-opts">
+      <div class="quiz-opt" data-correct="false">Anti-centromere (ACA)</div>
+      <div class="quiz-opt" data-correct="false">Anti-topoisomerase I (Scl-70)</div>
+      <div class="quiz-opt" data-correct="true">Anti-RNA polymerase III</div>
+      <div class="quiz-opt" data-correct="false">Anti-U1 RNP</div>
+    </div>
+    <div class="quiz-feedback correct-fb">Correct! Anti-RNA polymerase III antibodies are the strongest predictor of scleroderma renal crisis, especially in early diffuse cutaneous SSc.</div>
+    <div class="quiz-feedback wrong-fb">Not quite. <strong>Anti-RNA polymerase III</strong> antibodies are most strongly linked to scleroderma renal crisis.</div>
+  </div>
+
+  <div class="foot-nav">
+    <button class="foot-btn" onclick="goTab(1)">&#8592; Pathophysiology</button>
+    <button class="foot-btn primary" onclick="goTab(3)">Next: Organ Involvement &#8594;</button>
+  </div>
+</div>
+
+<!-- ─── 4. ORGAN INVOLVEMENT ─────── -->
+<div class="panel" data-panel="3">
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#129729;</span> Organ Manifestations Overview</h2>
+    <p>Internal organ involvement is the primary driver of morbidity and mortality in SSc. Each organ system has distinct pathology, screening protocols, and therapeutic considerations — all of which directly influence prescription label language.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#129737;</span> Major Organ Systems</h2>
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)">&#129729; Lungs — Interstitial Lung Disease (SSc-ILD) <span class="pill pill-red" style="margin-left:auto;margin-right:10px">Leading cause of death</span> <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>Prevalence:</strong> 35–52% of SSc patients develop ILD; accounts for 20–40% of SSc-related deaths.</p>
+        <p><strong>Risk factors:</strong> Male sex, Black race, dcSSc subtype, anti-Scl-70 positivity, cardiac involvement.</p>
+        <p><strong>Pattern:</strong> Non-specific interstitial pneumonia (NSIP) is the most common histological pattern (vs. UIP in IPF).</p>
+        <p><strong>Screening:</strong> HRCT at diagnosis, serial PFTs (FVC, DLCO) every 3–6 months in the first 5 years.</p>
+        <p><strong>FDA-approved therapies:</strong> Nintedanib and tocilizumab are both specifically indicated for SSc-ILD (slowing rate of FVC decline).</p>
+        <p><strong>Off-label standards:</strong> Mycophenolate mofetil (SLS II trial), cyclophosphamide, rituximab.</p>
+        <p><strong>Label note:</strong> Both approved drugs' labels specify "slowing the rate of decline in pulmonary function" — they are NOT indicated for reversing fibrosis or treating SSc broadly.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">&#128147; Lungs — Pulmonary Arterial Hypertension (PAH) <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>Prevalence:</strong> 5–15% of SSc patients; more common in lcSSc.</p>
+        <p><strong>Mortality:</strong> 3-year mortality 21–48%, worse prognosis than idiopathic PAH.</p>
+        <p><strong>Screening:</strong> Annual echocardiography + DLCO; right heart catheterization for confirmation (mPAP ≥ 20 mmHg).</p>
+        <p><strong>Approved PAH therapies (not SSc-specific labels):</strong> Endothelin receptor antagonists (bosentan, ambrisentan, macitentan), PDE-5 inhibitors (sildenafil, tadalafil), sGC stimulator (riociguat), prostacyclin analogs (epoprostenol, treprostinil, iloprost), IP receptor agonist (selexipag).</p>
+        <p><strong>Label note:</strong> PAH therapies carry a WHO Group 1 PAH indication — SSc-PAH patients were included in pivotal trials but are not always called out separately on labels.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">&#129516; Kidneys — Scleroderma Renal Crisis (SRC) <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>Prevalence:</strong> 5–10% of SSc (primarily dcSSc within the first 4 years).</p>
+        <p><strong>Presentation:</strong> Abrupt-onset severe hypertension, oliguric acute kidney injury, microangiopathic hemolytic anemia, thrombocytopenia.</p>
+        <p><strong>Risk factors:</strong> Anti-RNA polymerase III antibodies, rapid skin progression, corticosteroids > 15 mg/day, tendon friction rubs, new anemia, pericarditis.</p>
+        <p><strong>Treatment:</strong> ACE inhibitors (captopril) are the cornerstone — reduced mortality from ~80% to ~25%. Avoid ARBs (inferior evidence).</p>
+        <p><strong>Label note:</strong> Corticosteroid labels may include SSc renal crisis as a risk/warning. Some SSc trial protocols explicitly exclude patients on >10 mg prednisone for this reason.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">&#127860; Gastrointestinal (GI) Tract <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>Prevalence:</strong> Up to 90% of SSc patients have some GI involvement — it is the most common non-cutaneous organ affected.</p>
+        <p><strong>Manifestations:</strong> Esophageal dysmotility and GERD (most common), gastroparesis, small intestinal bacterial overgrowth (SIBO), colonic dysmotility/pseudo-obstruction, anorectal dysfunction/fecal incontinence.</p>
+        <p><strong>Treatment:</strong> Primarily symptomatic — PPIs, prokinetics (metoclopramide, erythromycin), antibiotics for SIBO. No SSc-specific GI therapies are FDA-approved.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">&#128153; Heart — Cardiac Involvement <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>Prevalence:</strong> Clinically significant cardiac disease in 15–35%; subclinical abnormalities in up to 70%.</p>
+        <p><strong>Manifestations:</strong> Myocardial fibrosis, pericardial effusion/pericarditis, arrhythmias and conduction defects, diastolic dysfunction progressing to heart failure.</p>
+        <p><strong>Significance:</strong> Cardiac involvement is an independent predictor of mortality and is increasingly recognized as underdiagnosed. Cardiac MRI is emerging as a sensitive screening tool.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">&#9995; Skin — Modified Rodnan Skin Score (mRSS) <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>Scoring:</strong> The mRSS grades skin thickness at 17 body sites on a 0–3 scale (total 0–51). It is the <strong>primary or co-primary endpoint in most dcSSc clinical trials</strong>.</p>
+        <p><strong>Clinical significance:</strong> Correlates with internal organ involvement and mortality in dcSSc. Improvement in mRSS is used as a surrogate for disease modification.</p>
+        <p><strong>Label relevance:</strong> Many pipeline drug trials use change in mRSS as their primary endpoint — this will shape how future labels describe efficacy.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">&#128588; Musculoskeletal — Joints, Tendons, Muscles <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>Manifestations:</strong> Arthralgia and inflammatory arthritis (30–65%), tendon friction rubs (pathognomonic for dcSSc, predict organ involvement), myopathy and muscle weakness (10–20%), contractures from skin and tendon fibrosis.</p>
+        <p><strong>Significance:</strong> Tendon friction rubs are a clinical marker of aggressive dcSSc and are associated with renal crisis and cardiac involvement.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-card" data-quiz="q4">
+    <h3>&#9989; Knowledge Check</h3>
+    <div class="quiz-q">Which clinical finding is pathognomonic for diffuse cutaneous SSc and predicts organ involvement?</div>
+    <div class="quiz-opts">
+      <div class="quiz-opt" data-correct="false">Telangiectasia</div>
+      <div class="quiz-opt" data-correct="true">Tendon friction rubs</div>
+      <div class="quiz-opt" data-correct="false">Calcinosis cutis</div>
+      <div class="quiz-opt" data-correct="false">Sclerodactyly</div>
+    </div>
+    <div class="quiz-feedback correct-fb">Correct! Tendon friction rubs are pathognomonic for dcSSc and are a powerful predictor of both renal crisis and cardiac involvement.</div>
+    <div class="quiz-feedback wrong-fb">Not quite. <strong>Tendon friction rubs</strong> are the pathognomonic finding — they correlate strongly with aggressive dcSSc and predict renal and cardiac complications.</div>
+  </div>
+
+  <div class="foot-nav">
+    <button class="foot-btn" onclick="goTab(2)">&#8592; Classification</button>
+    <button class="foot-btn primary" onclick="goTab(4)">Next: Approved Therapies &#8594;</button>
+  </div>
+</div>
+
+<!-- ─── 5. APPROVED THERAPIES ────── -->
+<div class="panel" data-panel="4">
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#128138;</span> FDA-Approved Therapies for SSc</h2>
+    <p>Only <strong>two drugs</strong> carry an FDA-approved indication specifically for a systemic sclerosis manifestation — both target SSc-associated interstitial lung disease (SSc-ILD). All other therapies used in SSc are either off-label or approved for a broader indication (e.g., PAH).</p>
+
+    <div class="highlight-box">
+      <strong>Key label distinction:</strong> Neither nintedanib nor tocilizumab is approved for "systemic sclerosis" broadly. Their indication is specifically "slowing the rate of decline in pulmonary function in patients with SSc-associated ILD."
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#128218;</span> Nintedanib (OFEV<sup>®</sup>) — Boehringer Ingelheim</h2>
+    <table class="compare-table">
+      <tr><th style="width:30%">Label Element</th><th>Details</th></tr>
+      <tr><td><strong>Indication</strong></td><td>Slowing the rate of decline in pulmonary function in patients with SSc-ILD</td></tr>
+      <tr><td><strong>Mechanism</strong></td><td>Triple tyrosine kinase inhibitor (VEGFR, FGFR, PDGFR) — antifibrotic</td></tr>
+      <tr><td><strong>Dosing</strong></td><td>150 mg orally twice daily, ~12 hours apart, with food; swallow whole</td></tr>
+      <tr><td><strong>Pivotal Trial</strong></td><td>SENSCIS (N=576): 44% reduction in annual rate of FVC decline vs. placebo over 52 weeks</td></tr>
+      <tr><td><strong>Key Warnings</strong></td><td>Hepatotoxicity (monitor LFTs), diarrhea (most common AE, ~76%), embryo-fetal toxicity, arterial thromboembolic events, GI perforation risk</td></tr>
+      <tr><td><strong>Contraindications</strong></td><td>Pregnancy; moderate or severe hepatic impairment</td></tr>
+      <tr><td><strong>Other Indications</strong></td><td>Also approved for IPF and chronic fibrosing ILDs with a progressive phenotype</td></tr>
+      <tr><td><strong>Approval Date</strong></td><td>September 2019 (SSc-ILD)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#128218;</span> Tocilizumab (ACTEMRA<sup>®</sup>) — Genentech/Roche</h2>
+    <table class="compare-table">
+      <tr><th style="width:30%">Label Element</th><th>Details</th></tr>
+      <tr><td><strong>Indication</strong></td><td>Slowing the rate of decline in pulmonary function in adult patients with SSc-ILD</td></tr>
+      <tr><td><strong>Mechanism</strong></td><td>IL-6 receptor antagonist (humanized monoclonal antibody)</td></tr>
+      <tr><td><strong>Dosing</strong></td><td>162 mg subcutaneous injection once weekly (SC only for SSc-ILD; IV not approved for this indication)</td></tr>
+      <tr><td><strong>Pivotal Trial</strong></td><td>focuSSced (N=210): 87% preservation of FVC decline vs. placebo at week 48; skin (mRSS) was the original primary endpoint</td></tr>
+      <tr><td><strong>Key Warnings</strong></td><td>Serious infections (TB screening required), GI perforations, hepatotoxicity, neutropenia, thrombocytopenia, immunosuppression</td></tr>
+      <tr><td><strong>Notable Label Detail</strong></td><td>Originally studied for skin fibrosis (mRSS) as primary endpoint — did not meet that endpoint; approved based on lung function preservation as key secondary endpoint</td></tr>
+      <tr><td><strong>Other Indications</strong></td><td>RA, GCA, polyarticular JIA, systemic JIA, CRS (broad label across 7+ indications)</td></tr>
+      <tr><td><strong>Approval Date</strong></td><td>March 2021 (SSc-ILD)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#128202;</span> Off-Label Standards of Care</h2>
+    <p>These agents lack an SSc-specific FDA indication but are considered standard of care based on guidelines and trial evidence:</p>
+    <table class="compare-table">
+      <tr><th>Agent</th><th>Target Manifestation</th><th>Evidence</th></tr>
+      <tr><td><strong>Mycophenolate Mofetil (MMF)</strong></td><td>SSc-ILD, skin fibrosis</td><td>SLS II trial: comparable to cyclophosphamide with better tolerability; first-line in many guidelines</td></tr>
+      <tr><td><strong>Cyclophosphamide</strong></td><td>SSc-ILD (induction)</td><td>SLS I trial: modest FVC benefit; declining use due to toxicity (replaced by MMF)</td></tr>
+      <tr><td><strong>Rituximab</strong></td><td>Skin, ILD, arthritis</td><td>DESIRES trial (Japan): significant mRSS improvement; growing real-world evidence for ILD stabilization</td></tr>
+      <tr><td><strong>Autologous HSCT</strong></td><td>Severe dcSSc (disease modification)</td><td>ASTIS, SCOT, MIST trials: superior event-free survival vs. cyclophosphamide; treatment-related mortality ~10%</td></tr>
+      <tr><td><strong>Methotrexate</strong></td><td>Early skin disease</td><td>Two small RCTs; modest mRSS benefit; used mainly for arthritis overlap</td></tr>
+      <tr><td><strong>ACE Inhibitors</strong></td><td>Scleroderma renal crisis</td><td>Observational evidence; captopril is cornerstone — reduced SRC mortality from ~80% to ~25%</td></tr>
+    </table>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-card" data-quiz="q5">
+    <h3>&#9989; Knowledge Check</h3>
+    <div class="quiz-q">What was the original primary endpoint of the focuSSced trial for tocilizumab?</div>
+    <div class="quiz-opts">
+      <div class="quiz-opt" data-correct="false">Change in FVC (lung function)</div>
+      <div class="quiz-opt" data-correct="true">Change in mRSS (skin thickness)</div>
+      <div class="quiz-opt" data-correct="false">Time to first SSc-related complication</div>
+      <div class="quiz-opt" data-correct="false">6-minute walk distance</div>
+    </div>
+    <div class="quiz-feedback correct-fb">Correct! The focuSSced trial originally used mRSS (skin) as its primary endpoint, which it did not meet. Tocilizumab was ultimately approved based on the key secondary endpoint of preserving pulmonary function (FVC).</div>
+    <div class="quiz-feedback wrong-fb">Not quite. The primary endpoint was <strong>change in mRSS (skin thickness)</strong>, which the trial did not meet. The FDA approval was based on the key secondary endpoint — lung function preservation.</div>
+  </div>
+
+  <div class="foot-nav">
+    <button class="foot-btn" onclick="goTab(3)">&#8592; Organ Involvement</button>
+    <button class="foot-btn primary" onclick="goTab(5)">Next: Pipeline &amp; Trials &#8594;</button>
+  </div>
+</div>
+
+<!-- ─── 6. PIPELINE & TRIALS ─────── -->
+<div class="panel" data-panel="5">
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#128300;</span> Clinical Trial Pipeline (2025–2026)</h2>
+    <p>The SSc pipeline is experiencing unprecedented momentum, with <strong>50+ companies</strong> developing therapies across multiple mechanisms of action. The field is shifting from purely antifibrotic approaches toward immunomodulation, B-cell depletion, and even cell therapies.</p>
+
+    <div class="keyfacts">
+      <div class="keyfact"><div class="num">50+</div><div class="label">Pipeline drugs in development</div></div>
+      <div class="keyfact"><div class="num">40%</div><div class="label">Trials in Phase I</div></div>
+      <div class="keyfact"><div class="num">35%</div><div class="label">Trials in Phase II</div></div>
+      <div class="keyfact"><div class="num">9%</div><div class="label">Trials in Phase III</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#128640;</span> Key Pipeline Therapies by Mechanism</h2>
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)">B-Cell Targeting & CAR-T Cell Therapy <span class="pill pill-orange" style="margin-left:auto;margin-right:10px">High interest</span> <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>CD19-targeted CAR-T cells:</strong> Building on breakthrough case reports in SSc (and SLE), multiple trials are evaluating CAR-T therapy for refractory dcSSc. Rapcabtagene autoleucel is currently under evaluation.</p>
+        <p><strong>Ianalumab (VAY736 — Novartis):</strong> Anti-BAFF receptor monoclonal antibody that depletes B cells through a dual mechanism. Being studied in Phase III for dcSSc.</p>
+        <p><strong>Belimumab:</strong> Anti-BAFF/BLyS — being evaluated in combination approaches for SSc.</p>
+        <p>These represent a paradigm shift toward <strong>deep immune reset</strong> rather than symptom/fibrosis management.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">Type I Interferon Pathway Inhibitors <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>Anifrolumab (AstraZeneca):</strong> Anti-IFNAR1 antibody approved for SLE, now in the DAISY trial for SSc. Targets the type I IFN gene signature, which is upregulated in a significant subset of SSc patients.</p>
+        <p>Rationale: IFN pathway activation correlates with skin and lung disease severity.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">Anti-Fibrotic & Vascular Agents <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>FT011 (Certa Therapeutics):</strong> Received FDA Fast Track Designation for SSc. Targets the NADPH oxidase 4 (NOX4) pathway, a driver of fibroblast activation and fibrosis.</p>
+        <p><strong>Riociguat:</strong> sGC stimulator already approved for PAH/CTEPH, being investigated for broader SSc indications including digital ulcers and skin fibrosis (RISE-SSc trial showed trends but did not meet primary endpoint for mRSS).</p>
+        <p><strong>Nemolizumab (Galderma):</strong> Anti-IL-31 receptor antibody; new Phase III trial initiated March 2026 evaluating effect on cutaneous thickness in SSc (52-week study).</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">Stem Cell Transplant Optimization <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>UMC Utrecht trial (2026):</strong> Comparing upfront autologous HSCT versus usual care (cyclophosphamide + MMF) with HSCT as rescue option. Aims to define optimal timing and patient selection for transplant in dcSSc.</p>
+        <p>HSCT remains the only approach shown to fundamentally alter disease trajectory, but treatment-related mortality (~10%) limits adoption.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">Other Emerging Approaches <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p><strong>AISA-021 (Cilnidipine):</strong> Fourth-generation calcium channel antagonist granted FDA Orphan Drug Designation for SSc. Novel mechanism targeting N-type and L-type calcium channels — potential for Raynaud and vascular complications.</p>
+        <p><strong>Bispecific antibodies:</strong> Multiple programs in preclinical/Phase I targeting dual pathways (e.g., IL-4/IL-13, BAFF/APRIL).</p>
+        <p><strong>FcRn inhibitors:</strong> Reducing pathogenic autoantibody levels — being explored across autoimmune diseases including SSc.</p>
+        <p><strong>Divozilimab, Avenciguat, GSK2330811 (anti-OSM), Imatinib mesylate:</strong> All in various stages of development.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#128209;</span> Common Trial Endpoints in SSc</h2>
+    <p>Understanding how trials are designed helps interpret how future labels will describe efficacy:</p>
+    <table class="compare-table">
+      <tr><th>Endpoint</th><th>Measures</th><th>Used For</th></tr>
+      <tr><td><strong>mRSS</strong></td><td>Skin thickness (0–51)</td><td>dcSSc skin fibrosis trials (primary endpoint)</td></tr>
+      <tr><td><strong>FVC (% predicted)</strong></td><td>Forced vital capacity</td><td>SSc-ILD trials (primary or key secondary)</td></tr>
+      <tr><td><strong>DLCO</strong></td><td>Diffusing capacity for CO</td><td>ILD and PAH trials (secondary)</td></tr>
+      <tr><td><strong>HAQ-DI</strong></td><td>Disability index</td><td>Functional impairment (secondary/PRO)</td></tr>
+      <tr><td><strong>ACR CRISS</strong></td><td>Composite response index in dcSSc</td><td>Overall disease activity (newer composite)</td></tr>
+      <tr><td><strong>HRCT fibrosis extent</strong></td><td>Quantitative lung fibrosis on CT</td><td>ILD trials (exploratory/secondary)</td></tr>
+      <tr><td><strong>6-Minute Walk Distance</strong></td><td>Exercise capacity</td><td>PAH trials (primary)</td></tr>
+    </table>
+  </div>
+
+  <div class="foot-nav">
+    <button class="foot-btn" onclick="goTab(4)">&#8592; Approved Therapies</button>
+    <button class="foot-btn primary" onclick="goTab(6)">Next: Label Considerations &#8594;</button>
+  </div>
+</div>
+
+<!-- ─── 7. LABEL CONSIDERATIONS ──── -->
+<div class="panel" data-panel="6">
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#128221;</span> Prescription Label Analysis — Key Considerations for SSc</h2>
+    <p>This section synthesizes everything into actionable considerations for analyzing prescription drug labels in the SSc space.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#9888;&#65039;</span> Critical Label Nuances</h2>
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)">1. Indication Specificity: "SSc-ILD" ≠ "SSc" <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>No drug is currently FDA-approved for "systemic sclerosis" as a whole disease. Both approved therapies carry the narrow indication of <strong>SSc-associated ILD</strong>. This is critical because:</p>
+        <p>Label claims must be limited to pulmonary function outcomes. Promotional materials cannot extrapolate to skin, GI, cardiac, or other SSc manifestations. Off-label use for broader SSc indications (e.g., tocilizumab for skin fibrosis) must be clearly distinguished from labeled uses.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">2. Endpoint Language: "Slowing Decline" vs. "Improvement" <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>Both nintedanib and tocilizumab labels use the language <strong>"slowing the rate of decline in pulmonary function"</strong> — this is deliberately chosen because:</p>
+        <p>Neither drug demonstrated reversal or improvement of existing fibrosis. The benefit is in <strong>decelerating progression</strong>, not stabilization or recovery. This distinction affects how response is communicated to patients and in promotional materials. Any claim of "improvement" or "stabilization" would exceed the labeled indication.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">3. Patient Population Definitions <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>SSc trial populations are defined by strict criteria that shape label applicability:</p>
+        <p><strong>SENSCIS (nintedanib):</strong> Required ≥10% fibrosis on HRCT; included both lcSSc and dcSSc with ILD. Label is broad within SSc-ILD.</p>
+        <p><strong>focuSSced (tocilizumab):</strong> Enrolled early dcSSc (disease duration ≤60 months, mRSS 10–35). Label says "adult patients with SSc-ILD" but the studied population was specifically early, active dcSSc.</p>
+        <p>When analyzing labels, assess whether the studied population matches the indicated population and note any gaps.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">4. Safety Signals Unique to SSc <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>SSc patients have unique safety considerations that should be reflected in labels:</p>
+        <p><strong>GI vulnerability:</strong> Pre-existing esophageal dysmotility and GI dysmotility amplify GI adverse events (nintedanib's 76% diarrhea rate is especially relevant).</p>
+        <p><strong>Renal crisis risk:</strong> Corticosteroid use and certain immunosuppressants can precipitate SRC. Labels should warn about concomitant steroid use.</p>
+        <p><strong>Infection susceptibility:</strong> SSc patients already have impaired immune function; adding immunosuppression (tocilizumab) requires heightened infection monitoring.</p>
+        <p><strong>Cardiac monitoring:</strong> Subclinical cardiac involvement is common — drugs affecting cardiac function need careful label language around cardiac safety.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">5. Combination Therapy & Label Implications <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>Real-world SSc management almost always involves combination therapy, creating label analysis challenges:</p>
+        <p>SENSCIS allowed concomitant mycophenolate (about 48% of participants used it). This means nintedanib's efficacy was demonstrated ON TOP of background MMF — important for label interpretation. Tocilizumab's focuSSced trial allowed background standard care. Off-label combinations (e.g., nintedanib + MMF + rituximab) are common but lack prospective evidence and are not addressed by any single label.</p>
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc(this)">6. Orphan Drug & Regulatory Pathway Considerations <span class="arrow">&#9660;</span></button>
+      <div class="acc-body">
+        <p>SSc qualifies for Orphan Drug Designation, which affects label strategy:</p>
+        <p>7-year market exclusivity for the specific indication. Smaller pivotal trial sizes are acceptable to FDA. Accelerated/breakthrough pathways are available (FT011 received Fast Track). Pipeline drugs may seek narrow initial indications (e.g., dcSSc-ILD with anti-Scl-70+) to optimize trial feasibility, then expand later. Label amendments and supplemental NDAs for expanded populations are common strategy.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon-circle ic-purple">&#128161;</span> Label Analysis Checklist</h2>
+    <div class="highlight-box purple-box">
+      <p>When reviewing any prescription label in the SSc space, systematically assess:</p>
+      <p><strong>1. Indication scope:</strong> Is it "SSc-ILD," "dcSSc," "SSc-PAH," or a specific manifestation? Never assume broader applicability.</p>
+      <p><strong>2. Efficacy language:</strong> Does the label claim "slowing decline," "stabilization," or "improvement"? Each implies a different level of evidence.</p>
+      <p><strong>3. Trial population vs. label population:</strong> Were specific subtypes (dcSSc vs. lcSSc), antibody profiles, or disease duration criteria used in pivotal trials?</p>
+      <p><strong>4. Endpoint alignment:</strong> Does the primary endpoint (mRSS, FVC, composite) match the indication claim?</p>
+      <p><strong>5. Background therapy:</strong> Was the drug studied as monotherapy or add-on? This affects how efficacy claims should be interpreted.</p>
+      <p><strong>6. SSc-specific safety:</strong> Are GI, renal, cardiac, and infection risks addressed given the SSc patient population's vulnerabilities?</p>
+      <p><strong>7. Route and dose:</strong> Some drugs have SSc-specific dosing (e.g., tocilizumab SC only for SSc-ILD, not IV).</p>
+      <p><strong>8. Regulatory pathway:</strong> Orphan designation, accelerated approval, or standard pathway — each carries different post-marketing requirements.</p>
+    </div>
+  </div>
+
+  <!-- FINAL TIMELINE -->
+  <div class="card">
+    <h2><span class="icon-circle ic-orange">&#128197;</span> Key Milestones Timeline</h2>
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-year">2013</span><div class="tl-text">ACR/EULAR publish unified SSc classification criteria (score-based system)</div></div>
+      <div class="tl-item"><span class="tl-year">2016</span><div class="tl-text">SLS II trial: MMF shown equivalent to cyclophosphamide for SSc-ILD with better tolerability</div></div>
+      <div class="tl-item"><span class="tl-year">2017</span><div class="tl-text">SCOT trial: autologous HSCT superior to cyclophosphamide for severe dcSSc (long-term)</div></div>
+      <div class="tl-item"><span class="tl-year">Sept 2019</span><div class="tl-text">FDA approves nintedanib (OFEV) for SSc-ILD based on SENSCIS trial</div></div>
+      <div class="tl-item"><span class="tl-year">Mar 2021</span><div class="tl-text">FDA approves tocilizumab (ACTEMRA) for SSc-ILD based on focuSSced trial</div></div>
+      <div class="tl-item"><span class="tl-year">2024</span><div class="tl-text">FT011 granted FDA Fast Track Designation for SSc; AISA-021 receives Orphan Drug Designation</div></div>
+      <div class="tl-item"><span class="tl-year">2025–26</span><div class="tl-text">50+ pipeline drugs in development; CAR-T and anti-BAFF therapies enter late-stage trials; nemolizumab Phase III initiated</div></div>
+    </div>
+  </div>
+
+  <!-- Final Quiz -->
+  <div class="quiz-card" data-quiz="q6">
+    <h3>&#9989; Final Knowledge Check</h3>
+    <div class="quiz-q">A new drug's label states it is indicated for "systemic sclerosis-associated interstitial lung disease." Based on what you've learned, which of the following claims would EXCEED this labeled indication?</div>
+    <div class="quiz-opts">
+      <div class="quiz-opt" data-correct="false">"This drug slows the decline in FVC in SSc-ILD patients"</div>
+      <div class="quiz-opt" data-correct="true">"This drug treats systemic sclerosis and its skin manifestations"</div>
+      <div class="quiz-opt" data-correct="false">"This drug was studied in patients with SSc who had evidence of ILD on HRCT"</div>
+      <div class="quiz-opt" data-correct="false">"This drug is indicated for adult patients with SSc-ILD"</div>
+    </div>
+    <div class="quiz-feedback correct-fb">Correct! An SSc-ILD indication does NOT extend to SSc broadly or to skin manifestations. Claiming broader efficacy would exceed the labeled indication — a key principle for prescription label analysis.</div>
+    <div class="quiz-feedback wrong-fb">Not quite. The claim that the drug "treats systemic sclerosis and its skin manifestations" would exceed the labeled indication. An SSc-ILD label <strong>only</strong> covers pulmonary function — not skin, cardiac, renal, or other SSc manifestations.</div>
+  </div>
+
+  <div class="card" style="text-align:center; background: linear-gradient(135deg, var(--purple-bg), #FFF3E6); border: 2px solid var(--purple);">
+    <h2 style="justify-content:center;">&#127891; Congratulations!</h2>
+    <p>You've completed the Systemic Sclerosis interactive learning guide. You now have a solid foundation in SSc disease biology, classification, organ involvement, approved and pipeline therapies, and label analysis considerations.</p>
+    <p style="margin-top:16px;"><strong>Prepared for Oncofocus Solutions — Prescription Label Analysis Project</strong></p>
+    <p style="font-size:.82rem;color:var(--gray);margin-top:8px;">Last updated: April 2026 | Sources include FDA labels, ACR/EULAR guidelines, PubMed, and ClinicalTrials.gov</p>
+  </div>
+
+  <div class="foot-nav">
+    <button class="foot-btn" onclick="goTab(5)">&#8592; Pipeline &amp; Trials</button>
+    <button class="foot-btn primary" onclick="goTab(0)">&#8634; Start Over</button>
+  </div>
+</div>
+
+</div><!-- end .panels -->
+
+<!-- ═══════════════ SCRIPT ═══════════════ -->
+<script>
+(function(){
+  const tabs = document.querySelectorAll('.nav-tab');
+  const panels = document.querySelectorAll('.panel');
+  const visited = new Set([0]);
+
+  function updateProgress(){
+    const pct = Math.round((visited.size / panels.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = visited.size + ' / ' + panels.length + ' sections completed';
+  }
+
+  window.goTab = function(idx){
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tabs[idx].classList.add('active');
+    panels[idx].classList.add('active');
+    visited.add(idx);
+    updateProgress();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function(){
+      goTab(parseInt(this.dataset.tab));
+    });
+  });
+
+  // Accordion
+  window.toggleAcc = function(btn){
+    const body = btn.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    btn.classList.toggle('open', !isOpen);
+    body.classList.toggle('open', !isOpen);
+  };
+
+  // Quiz
+  document.querySelectorAll('.quiz-card').forEach(card => {
+    const opts = card.querySelectorAll('.quiz-opt');
+    const correctFb = card.querySelector('.quiz-feedback.correct-fb');
+    const wrongFb = card.querySelector('.quiz-feedback.wrong-fb');
+    opts.forEach(opt => {
+      opt.addEventListener('click', function(){
+        if(this.classList.contains('disabled')) return;
+        opts.forEach(o => o.classList.add('disabled'));
+        const isCorrect = this.dataset.correct === 'true';
+        this.classList.add(isCorrect ? 'correct' : 'wrong');
+        if(!isCorrect){
+          opts.forEach(o => { if(o.dataset.correct === 'true') o.classList.add('correct'); });
+        }
+        correctFb.classList.toggle('show', isCorrect);
+        wrongFb.classList.toggle('show', !isCorrect);
+      });
+    });
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
